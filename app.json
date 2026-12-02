@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "YT Crop",
+    "slug": "yt-crop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": { "package": "com.ytcrop.app" }
+  }
+}
