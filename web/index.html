@@ -38,6 +38,13 @@
   #controls .row { margin: 0 0 6px; align-items: center; }
   #controls input[type=range] { flex: 1; min-width: 0; }
   #time { font-variant-numeric: tabular-nums; font-size: 12px; min-width: 88px; text-align: right; }
+  #fsbar { position: fixed; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); display: none; gap: 8px; z-index: 10; }
+  body.fs { padding: 0; }
+  body.fs #fsbar { display: flex; }
+  body.fs h1, body.fs > .row, body.fs #msg, body.fs #view .row, body.fs .pbar, body.fs #controls { display: none !important; }
+  body.fs #panels { gap: 0; }
+  body.fs .panel { border: 0; }
+  #fsbar button { background: rgba(30,30,30,.85); opacity: .85; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -62,7 +69,7 @@
 </section>
 
 <section id="view" hidden>
-  <div class="row"><button id="back" class="sec">← Back to crop selection</button></div>
+  <div class="row"><button id="back" class="sec">← Back to crop selection</button><button id="full" class="sec">⛶ Full screen</button></div>
   <div id="panels"></div>
 </section>
 
@@ -78,6 +85,8 @@
     <button id="refresh" class="sec">Refresh live</button>
   </div>
 </div>
+
+<div id="fsbar"><button id="fsrefresh">Refresh live</button><button id="fsexit">Exit full screen</button></div>
 
 <script>
 // Optional presets: VIDEO_ID -> list of [x, y, width, height] as fractions (0-1) of the video frame.
@@ -158,6 +167,7 @@ function loadVideo() {
 }
 
 function showSelect() {
+  document.body.classList.remove('fs');
   destroyPlayers();
   $('view').hidden = true; $('select').hidden = false; $('controls').hidden = false;
   $('pvWrap').innerHTML = '<div id="pv"></div>';
@@ -285,6 +295,18 @@ $('vol').oninput = () => {
   m.setVolume(volume); if (volume > 0) m.unMute();
 };
 $('refresh').onclick = () => { msg(''); each((p) => p.loadVideoById(videoId)); };
+function setFull(on) {
+  document.body.classList.toggle('fs', on);
+  try {
+    if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+  setTimeout(() => boxes.forEach((_, i) => layoutPanel(i)), 50);
+}
+$('full').onclick = () => setFull(true);
+$('fsexit').onclick = () => setFull(false);
+$('fsrefresh').onclick = $('refresh').onclick;
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('fs')) setFull(false); });
 $('load').onclick = loadVideo;
 $('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadVideo(); });
 $('show').onclick = showView;
