@@ -44,10 +44,11 @@
 <body>
 <h1>YouTube Crop Viewer</h1>
 <div class="row">
-  <input id="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="Paste a YouTube link">
+  <input id="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="Paste a YouTube link" value="https://www.youtube.com/live/39vIMiuF-vw?is=fIBLHoCRG1im5Xmn">
   <button id="load">Load</button>
 </div>
 <div id="msg"></div>
+<textarea id="out" rows="4" readonly hidden style="width:100%;background:#222;color:#eee;border:1px solid #444;border-radius:8px;margin-bottom:8px"></textarea>
 
 <section id="select" hidden>
   <div class="hint">Drag on the video to draw a crop box (up to 4). Drag a box to move it, drag its corners to resize, tap ✕ to remove.</div>
@@ -56,6 +57,7 @@
     <button id="show" disabled>Show cropped view</button>
     <button id="clear" class="sec">Clear boxes</button>
     <button id="preset" class="sec" hidden>Preset</button>
+    <button id="export" class="sec">Export boxes</button>
   </div>
 </section>
 
@@ -286,6 +288,7 @@ $('load').onclick = loadVideo;
 $('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadVideo(); });
 $('show').onclick = showView;
 $('back').onclick = showSelect;
+$('export').onclick = () => { const o = $('out'); o.hidden = false; o.value = JSON.stringify(boxes.map((b) => b.map((v) => +v.toFixed(3)))); o.focus(); o.select(); };
 $('clear').onclick = () => { boxes = []; renderBoxes(); saveBoxes(); };
 $('preset').onclick = () => { boxes = (PRESETS[videoId] || []).map((b) => b.slice()); renderBoxes(); saveBoxes(); };
 
