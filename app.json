@@ -4,6 +4,9 @@
     "slug": "yt-crop",
     "version": "1.0.0",
     "orientation": "portrait",
-    "android": { "package": "com.ytcrop.app" }
+    "android": { "package": "com.ytcrop.app" },
+    "plugins": [
+      ["expo-build-properties", { "android": { "kotlinVersion": "1.9.25" } }]
+    ]
   }
 }
