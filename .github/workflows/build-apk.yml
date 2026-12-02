@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: build
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -22,6 +26,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm ci
+      - run: node gen.js
       - run: npx expo prebuild --platform android --no-install
       - name: Build release APK
         working-directory: android
