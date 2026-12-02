@@ -10,12 +10,13 @@ export default function App() {
       <WebView
         style={{ flex: 1, backgroundColor: '#111', marginTop: StatusBar.currentHeight || 0 }}
         originWhitelist={['*']}
-        source={{ html, baseUrl: 'https://www.youtube.com' }}
+        source={{ html, baseUrl: 'https://yt-crop.example.com' }}
         javaScriptEnabled
         domStorageEnabled
         allowsInlineMediaPlayback
         mediaPlaybackRequiresUserAction={false}
         allowsFullscreenVideo={false}
+        userAgent="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
         setSupportMultipleWindows={false}
         overScrollMode="never"
       />
